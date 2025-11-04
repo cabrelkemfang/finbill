@@ -8,7 +8,6 @@ spring:
         jwt:
           issuer-uri: ${JWT_ISSUER_URI:http://localhost:8085/realms/oauth-growtogether-realm}
           jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
-
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/finbill?useSSL=true&serverTimezone=UTC&createDatabaseIfNotExist=true}
     username: ${DB_USERNAME:root}
@@ -41,7 +40,7 @@ spring:
 jwt:
   auth:
     converter:
-      resource-id: ${JWT_RESOURCE_ID:aouth-growtogether-api-client}
+      resource-id: ${JWT_RESOURCE_ID}
 
 server:
   port: 8080

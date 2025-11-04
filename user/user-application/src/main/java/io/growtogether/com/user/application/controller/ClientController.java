@@ -1,5 +1,6 @@
 package io.growtogether.com.user.application.controller;
 
+import io.growtogether.com.finbill.user.domain.model.Email;
 import io.growtogether.com.finbill.user.domain.model.PaginatedResponse;
 import io.growtogether.com.finbill.user.domain.service.ClientService;
 import io.growtogether.com.user.application.mapper.ClientDtoMapper;
@@ -53,6 +54,13 @@ public class ClientController {
                 .toUri();
         return ResponseEntity.created(location)
                 .body("Client created successfully");
+    }
+
+    @GetMapping(value = "/{email}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ClientResponse findClientByEmail(@PathVariable Email email) {
+        log.info("Fetching client with email: {}", email);
+        var client = clientService.findClientByEmail(email);
+        return clientDtoMapper.mapToClientResponse(client);
     }
 
     private HttpHeaders buildPaginatedResponse(PaginatedResponse<ClientResponse> paginatedProduct) {

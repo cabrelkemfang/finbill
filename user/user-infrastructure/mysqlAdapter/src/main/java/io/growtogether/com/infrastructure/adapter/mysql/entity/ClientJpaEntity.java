@@ -12,12 +12,7 @@ import java.util.UUID;
 @ToString
 @EqualsAndHashCode
 @Entity
-@Table(name = "t_clients", indexes = {
-        @Index(name = "idx_email", columnList = "email"),
-        @Index(name = "idx_phone_number", columnList = "phone_number"),
-        @Index(name = "idx_status", columnList = "status"),
-        @Index(name = "idx_created_date", columnList = "created_date")
-})
+@Table(name = "t_clients")
 public class ClientJpaEntity {
     @Id
     private UUID id;
