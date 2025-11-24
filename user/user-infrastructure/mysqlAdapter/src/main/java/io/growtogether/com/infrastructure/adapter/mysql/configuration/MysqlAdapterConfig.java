@@ -4,7 +4,7 @@ import io.growtogether.com.infrastructure.adapter.mysql.entity.ClientJpaEntity;
 import io.growtogether.com.infrastructure.adapter.mysql.jpaRepository.MysqlClientRepository;
 import io.growtogether.com.infrastructure.adapter.mysql.mapper.ClientEntityMapper;
 import io.growtogether.com.infrastructure.adapter.mysql.service.JpaClientService;
-import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;

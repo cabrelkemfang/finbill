@@ -7,7 +7,7 @@ import io.growtogether.com.user.application.response.ClientResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
+@Mapper
 public interface ClientDtoMapper {
 
     @Mapping(target = "id", ignore = true)
