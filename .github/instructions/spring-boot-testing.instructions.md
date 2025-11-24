@@ -587,8 +587,9 @@ Add these dependencies to your `pom.xml`:
 
 ```xml
 <properties>
-    <cucumber.version>7.29.0</cucumber.version>
-    <junit.version>5.11.3</junit.version>
+    <!-- Use latest stable versions -->
+    <cucumber.version>7.x.x</cucumber.version>
+    <junit.version>5.x.x</junit.version>
 </properties>
 
 <dependencies>
@@ -648,6 +649,12 @@ Add these dependencies to your `pom.xml`:
     </dependencies>
 </dependencyManagement>
 ```
+
+**Version Selection Guidelines:**
+- Use Cucumber 7.x for JUnit Platform integration
+- Use JUnit 5.9+ for compatibility with Spring Boot 3.x/4.x
+- Check Maven Central for latest stable versions
+- Verify compatibility with your Spring Boot version
 
 ### Essential Dependencies Summary
 
