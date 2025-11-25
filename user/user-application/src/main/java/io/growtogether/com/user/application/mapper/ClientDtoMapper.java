@@ -1,21 +1,49 @@
 package io.growtogether.com.user.application.mapper;
 
 import io.growtogether.com.finbill.user.domain.model.Client;
+import io.growtogether.com.finbill.user.domain.model.Email;
 import io.growtogether.com.finbill.user.domain.model.PaginatedResponse;
+import io.growtogether.com.finbill.user.domain.model.PhoneNumber;
 import io.growtogether.com.user.application.request.ClientRequest;
 import io.growtogether.com.user.application.response.ClientResponse;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 
 @Mapper
 public interface ClientDtoMapper {
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "createdAt", ignore = true)
-    @Mapping(target = "updatedAt", ignore = true)
-    Client mapToClient(ClientRequest clientRequest);
+    default Client mapToClient(ClientRequest clientRequest) {
+        return Client.create(
+                clientRequest.getFirstName(),
+                clientRequest.getLastName(),
+                new Email(clientRequest.getEmail()),
+                new PhoneNumber(clientRequest.getPhoneNumber())
+        );
+    }
 
-    ClientResponse mapToClientResponse(Client client);
+    default ClientResponse mapToClientResponse(Client client) {
+        return new ClientResponse(
+                client.id().id(),
+                client.firstNameValue(),
+                client.lastNameValue(),
+                client.emailAddress().email(),
+                client.contactNumber().phoneNumber(),
+                client.currentStatus().name(),
+                client.creationDate(),
+                client.lastModifiedDate()
+        );
+    }
 
-    PaginatedResponse<ClientResponse> mapToPaginatedClientResponse(PaginatedResponse<Client> paginatedResponse);
+    default PaginatedResponse<ClientResponse> mapToPaginatedClientResponse(PaginatedResponse<Client> paginatedResponse) {
+        var clientResponses = paginatedResponse.content().stream()
+                .map(this::mapToClientResponse)
+                .toList();
+
+        return new PaginatedResponse<>(
+                clientResponses,
+                paginatedResponse.totalElements(),
+                paginatedResponse.totalPages(),
+                paginatedResponse.currentPage(),
+                paginatedResponse.pageSize()
+        );
+    }
 }

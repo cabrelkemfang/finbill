@@ -9,8 +9,12 @@ public record PhoneNumber(String number) {
         }
     }
 
+    public String phoneNumber() {
+        return number;
+    }
+
     private boolean isValid(String number) {
-        // Validates Mauritian phone numbers in local and international format
-        return number != null && number.matches("^(?:\\+230)?(5\\d{7}|[246]\\d{6})$");
+        // Validates phone numbers in international format (e.g., +1234567890)
+        return number != null && number.matches("^\\+?[1-9]\\d{1,14}$");
     }
 }
