@@ -9,10 +9,6 @@ public record PhoneNumber(String number) {
         }
     }
 
-    public String phoneNumber() {
-        return number;
-    }
-
     private boolean isValid(String number) {
         // Validates phone numbers in international format (e.g., +1234567890)
         return number != null && number.matches("^\\+?[1-9]\\d{1,14}$");

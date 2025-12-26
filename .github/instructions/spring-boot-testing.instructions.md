@@ -1,6 +1,6 @@
 ---
 description: 'Comprehensive Spring Boot testing guidelines using JUnit 5, Cucumber 7.x, AssertJ, and Mockito for unit, integration, and BDD testing'
-applyTo: '**/test/**/*.java,**/*.feature'
+applyTo: '**/*.java'
 ---
 
 # Spring Boot Testing Instructions
@@ -129,7 +129,7 @@ class ClientRepositoryTest {
 }
 ```
 
-Example mocking repository in service tests:
+Example mocking repository in service tests with Lombok Builder:
 ```java
 class ClientServiceTest {
     
@@ -146,17 +146,35 @@ class ClientServiceTest {
     
     @Test
     void should_ReturnClient_When_ClientExists() {
-        Client client = new Client(1L, "John", "Doe", "john.doe@gmail.com", "+1234567890");
-        when(repository.findById(1L)).thenReturn(Optional.of(client));
+        // Use Lombok @Builder for test entity creation (add @Builder to JPA entity)
+        ClientJpaEntity entity = ClientJpaEntity.builder()
+            .id(UUID.randomUUID())
+            .firstName("John")
+            .lastName("Doe")
+            .email("john.doe@gmail.com")
+            .phoneNumber("+1234567890")
+            .status(ClientStatus.ACTIVE)
+            .createdDate(LocalDateTime.now())
+            .updatedDate(LocalDateTime.now())
+            .build();
+            
+        when(repository.findById(1L)).thenReturn(Optional.of(entity));
         
         Optional<Client> result = service.findById(1L);
         
+        // Chain assertions using satisfies() for better readability
         assertThat(result).isPresent();
-        assertThat(result.get().getEmail()).isEqualTo("john.doe@gmail.com");
+        assertThat(result.get()).satisfies(client -> {
+            assertThat(client.emailAddress().email()).isEqualTo("john.doe@gmail.com");
+            assertThat(client.firstNameValue()).isEqualTo("John");
+            assertThat(client.lastNameValue()).isEqualTo("Doe");
+        });
         verify(repository).findById(1L);
     }
 }
 ```
+
+**Important**: Only add `@Builder` to infrastructure/test objects (JPA entities, DTOs), NOT to domain entities. Domain layer must remain framework-agnostic.
 
 ### REST API Integration Testing
 
@@ -549,11 +567,13 @@ client.get()
 
 ### Test Data Management
 
-- Use builder pattern or factory methods for test data creation
+- **Use Lombok `@Builder` for test object creation** - Create test entities/DTOs with builders for cleaner, more maintainable test setup
+- **Chain assertions** using AssertJ's `satisfies()` method for grouped validation
 - Create test data fixtures for reusable test objects
 - Use meaningful test data that reflects real-world scenarios
 - Avoid magic numbers and strings; use named constants
 - Clean up test data after each test to ensure isolation
+- **Note**: Do NOT add `@Builder` to domain classes - domain layer must remain framework-agnostic. Use builders only for test infrastructure objects (JPA entities, DTOs, test fixtures)
 
 ### Performance and Optimization
 

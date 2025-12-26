@@ -1,5 +1,7 @@
 package io.growtogether.com.finbill.user.domain.model;
 
+import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
+
 import java.time.LocalDateTime;
 
 public class Client {
@@ -12,7 +14,10 @@ public class Client {
     private final LocalDateTime createdDate;
     private final LocalDateTime updatedDate;
 
-    private Client(String firstName, String lastName, Email email, PhoneNumber phoneNumber) {
+    private Client(String firstName,
+                   String lastName,
+                   Email email,
+                   PhoneNumber phoneNumber) {
         this.clientId = new ClientId();
         this.firstName = firstName;
         this.lastName = lastName;
@@ -23,7 +28,14 @@ public class Client {
         this.updatedDate = LocalDateTime.now();
     }
 
-    private Client(ClientId clientId, String firstName, String lastName, Email email, PhoneNumber phoneNumber, ClientStatus status, LocalDateTime createdDate, LocalDateTime updatedDate) {
+    private Client(ClientId clientId,
+                   String firstName,
+                   String lastName,
+                   Email email,
+                   PhoneNumber phoneNumber,
+                   ClientStatus status,
+                   LocalDateTime createdDate,
+                   LocalDateTime updatedDate) {
         this.clientId = clientId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -34,12 +46,22 @@ public class Client {
         this.updatedDate = updatedDate;
     }
 
-    public static Client create(String firstName, String lastName, Email email, PhoneNumber phoneNumber) {
+    public static Client create(String firstName,
+                                String lastName,
+                                Email email,
+                                PhoneNumber phoneNumber) {
         return new Client(firstName, lastName, email, phoneNumber);
     }
 
-    public static Client reconstruct(ClientId clientId, String firstName, String lastName, Email email, PhoneNumber phoneNumber, ClientStatus status, LocalDateTime createdDate, LocalDateTime updatedDate) {
-        return new Client(clientId, firstName, lastName, email, phoneNumber,status, createdDate, updatedDate);
+    public static Client reconstruct(ClientId clientId,
+                                     String firstName,
+                                     String lastName,
+                                     Email email,
+                                     PhoneNumber phoneNumber,
+                                     ClientStatus status,
+                                     LocalDateTime createdDate,
+                                     LocalDateTime updatedDate) {
+        return new Client(clientId, firstName, lastName, email, phoneNumber, status, createdDate, updatedDate);
     }
 
     public ClientId id() {
@@ -48,10 +70,6 @@ public class Client {
 
     public Email emailAddress() {
         return email;
-    }
-
-    public PhoneNumber contactNumber() {
-        return phoneNumber;
     }
 
     public ClientStatus currentStatus() {
@@ -72,5 +90,9 @@ public class Client {
 
     public String lastNameValue() {
         return lastName;
+    }
+
+    public PhoneNumber contactNumber() {
+        return phoneNumber;
     }
 }

@@ -10,9 +10,9 @@ public interface ClientRepositoryPort {
 
     boolean existsByEmail(String email);
 
-    Optional<Client> findByEmail(String email);
+    Optional<Client> findClientByEmail(String email);
 
-    UUID save(Client client);
+    UUID saveClient(Client client);
 
-    PaginatedResponse<Client> findAll(int page, int size);
+    PaginatedResponse<Client> retrieveClients(int page, int size);
 }

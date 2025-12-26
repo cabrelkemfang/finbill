@@ -13,6 +13,9 @@ import java.util.UUID;
 @EqualsAndHashCode
 @Entity
 @Table(name = "t_clients")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ClientJpaEntity {
     @Id
     private UUID id;

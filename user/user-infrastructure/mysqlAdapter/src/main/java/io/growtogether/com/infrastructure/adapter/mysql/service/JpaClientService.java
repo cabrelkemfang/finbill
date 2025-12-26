@@ -26,13 +26,13 @@ public class JpaClientService implements ClientRepositoryPort {
     }
 
     @Override
-    public Optional<Client> findByEmail(String email) {
+    public Optional<Client> findClientByEmail(String email) {
         return mysqlClientRepository.findByEmail(email)
                 .map(clientEntityMapper::mapToClient);
     }
 
     @Override
-    public UUID save(Client client) {
+    public UUID saveClient(Client client) {
         var clientJpaEntity = clientEntityMapper.mapToClientEntity(client);
         var savedEntity = mysqlClientRepository.save(clientJpaEntity);
         log.info("Client saved with ID: {}", savedEntity.getId());
@@ -40,7 +40,7 @@ public class JpaClientService implements ClientRepositoryPort {
     }
 
     @Override
-    public PaginatedResponse<Client> findAll(int page, int size) {
+    public PaginatedResponse<Client> retrieveClients(int page, int size) {
         var pageRequest = PageRequest.of(page - 1, size);
         var clientPage = mysqlClientRepository.findAll(pageRequest)
                 .map(clientEntityMapper::mapToClient);

@@ -21,20 +21,21 @@ class DomainClientService implements ClientService {
 
     @Override
     public UUID registerClient(Client client) {
-        if (clientRepositoryPort.existsByEmail(client.emailAddress().email())) {
-            throw new EmailAlreadyExistsException(client.emailAddress());
+        var emailAddress = client.emailAddress();
+        if (clientRepositoryPort.existsByEmail(emailAddress.email())) {
+            throw new EmailAlreadyExistsException(emailAddress);
         }
-        return clientRepositoryPort.save(client);
+        return clientRepositoryPort.saveClient(client);
     }
 
     @Override
     public PaginatedResponse<Client> findClients(int page, int size) {
-        return clientRepositoryPort.findAll(page, size);
+        return clientRepositoryPort.retrieveClients(page, size);
     }
 
     @Override
     public Client findClientByEmail(Email email) {
-        return clientRepositoryPort.findByEmail(email.email())
+        return clientRepositoryPort.findClientByEmail(email.email())
                 .orElseThrow(() -> new ClientNotFoundException(email));
     }
 }
