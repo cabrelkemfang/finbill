@@ -1,0 +1,4 @@
+JWT_ISSUER_URI: http://localhost:8085/realms/oauth-growtogether-realm
+JWT_RESOURCE_ID: aouth-growtogether-api-client
+DB_USERNAME: root
+DB_PASSWORD: mysql@237

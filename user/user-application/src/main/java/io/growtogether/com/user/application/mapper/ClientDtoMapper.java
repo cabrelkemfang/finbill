@@ -26,7 +26,7 @@ public interface ClientDtoMapper {
                 client.firstNameValue(),
                 client.lastNameValue(),
                 client.emailAddress().email(),
-                client.contactNumber().phoneNumber(),
+                client.contactNumber().number(),
                 client.currentStatus().name(),
                 client.creationDate(),
                 client.lastModifiedDate()
