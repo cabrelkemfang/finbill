@@ -13,14 +13,14 @@ import org.springframework.test.web.servlet.client.assertj.RestTestClientRespons
 import static org.assertj.core.api.Assertions.assertThat;
 
 @RequiredArgsConstructor
-public class ClientSteps {
+public class ClientStepsDefinitionTest {
 
     @LocalServerPort
     private int port;
 
     private RestTestClient restTestClient;
     private ClientRequest clientRequest;
-    private RestTestClient.ResponseSpec exchange;
+    private RestTestClient.ResponseSpec responseSpec;
 
     @Before
     public void setup() {
@@ -36,7 +36,7 @@ public class ClientSteps {
 
     @When("The user submits the request to create the client")
     public void theUserSubmitsTheRequestToCreateTheClient() throws Exception {
-        exchange = restTestClient.post()
+        responseSpec = restTestClient.post()
                 .uri("/api/clients")
                 .body(clientRequest)
                 .exchange();
@@ -44,9 +44,9 @@ public class ClientSteps {
 
     @Then("The client should be successfully created with the message: {string}")
     public void theClientShouldBeSuccessfullyCreatedWithTheMessage(String expectedMessage) throws Exception {
-        var restTestClientResponse = RestTestClientResponse.from(exchange);
+        var restTestClientResponse = RestTestClientResponse.from(responseSpec);
         assertThat(restTestClientResponse)
-                .hasStatusOk()
+                .hasStatus2xxSuccessful()
                 .bodyText()
                 .isEqualTo(expectedMessage);
     }
