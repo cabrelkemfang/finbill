@@ -2,6 +2,18 @@ spring:
   application:
     name: finbill-application
 
+#  mvc:
+#    apiversion:
+#      use:
+##        header: Api-Version
+#        query-parameter: api-version
+#      default: 2.0
+#      supported:
+#        - 1.0
+#        - 1.1
+#        - 1.2
+#        - 2.0
+
   security:
     oauth2:
       resourceserver:

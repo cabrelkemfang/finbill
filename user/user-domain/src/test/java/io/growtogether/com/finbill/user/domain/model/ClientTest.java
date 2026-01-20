@@ -18,14 +18,15 @@ class ClientTest {
         Client client = Client.create("John", "Doe", email, phoneNumber);
 
         // Assert
-        assertThat(client).satisfies(c -> {
-            assertThat(c.id()).isNotNull();
-            assertThat(c.id().id()).isNotNull();
-            assertThat(c.emailAddress()).isEqualTo(email);
-            assertThat(c.currentStatus()).isEqualTo(ClientStatus.ACTIVE);
-            assertThat(c.creationDate()).isNotNull();
-            assertThat(c.lastModifiedDate()).isNotNull();
-        });
+        assertThat(client)
+                .satisfies(c -> {
+                    assertThat(c.id()).isNotNull();
+                    assertThat(c.id().id()).isNotNull();
+                    assertThat(c.emailAddress()).isEqualTo(email);
+                    assertThat(c.currentStatus()).isEqualTo(ClientStatus.ACTIVE);
+                    assertThat(c.creationDate()).isNotNull();
+                    assertThat(c.lastModifiedDate()).isNotNull();
+                });
     }
 
     @Test
@@ -85,14 +86,14 @@ class ClientTest {
 
         // Act
         Client client = Client.reconstruct(
-            clientId,
-            "Restored",
-            "Client",
-            email,
-            phoneNumber,
-            ClientStatus.INACTIVE,
-            createdDate,
-            updatedDate
+                clientId,
+                "Restored",
+                "Client",
+                email,
+                phoneNumber,
+                ClientStatus.INACTIVE,
+                createdDate,
+                updatedDate
         );
 
         // Assert

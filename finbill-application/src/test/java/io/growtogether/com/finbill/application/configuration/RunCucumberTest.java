@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, html:target/cucumber-reports/cucumber.html, json:target/cucumber-reports/cucumber.json")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "io.growtogether.com.finbill.application.stepsDefinitions,io.growtogether.com.finbill.application.configuration")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "io.growtogether.com.finbill.application.stepsDefinitions")
 public class RunCucumberTest {
     @Test
     void testSuite() {

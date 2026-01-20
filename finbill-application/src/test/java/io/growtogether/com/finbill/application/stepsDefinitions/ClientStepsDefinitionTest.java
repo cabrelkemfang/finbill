@@ -4,7 +4,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.growtogether.com.user.application.request.ClientRequest;
+import io.growtogether.com.user.application.response.ClientResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.test.web.servlet.client.assertj.RestTestClientResponse;
 
@@ -16,6 +18,8 @@ public class ClientStepsDefinitionTest {
     private final RestTestClient restTestClient;
     private ClientRequest clientRequest;
     private RestTestClient.ResponseSpec responseSpec;
+    private String email;
+    private ClientResponse responseBody;
 
     @Given("The user is on the client creation page and wants to create a client with the following details:")
     public void theUserIsOnTheClientCreationPageAndWantsToCreateAClientWithTheFollowingDetails(ClientRequest clientRequest) {
@@ -37,6 +41,29 @@ public class ClientStepsDefinitionTest {
                 .hasStatus2xxSuccessful()
                 .bodyText()
                 .isEqualTo(expectedMessage);
+    }
+
+    @Given("The user is on the client details page and requests the client details for email {string}")
+    public void theUserIsOnTheClientDetailsPageAndRequestsTheClientDetailsForEmail(String email) {
+        this.email = email;
+    }
+
+    @When("The user submits the request to get the client details")
+    @WithMockUser
+    public void theUserSubmitsTheRequestToGetTheClientDetails() {
+        responseBody = restTestClient.get()
+                .uri("/api/clients/{email}", email)
+                .exchange()
+                .expectBody(ClientResponse.class)
+                .returnResult()
+                .getResponseBody();
+    }
+
+    @Then("The client details should be returned with the following information:")
+    public void theClientDetailsShouldBeReturnedWithTheFollowingInformation(ClientResponse expextedClientResponse) {
+        assertThat(responseBody)
+                .isNotNull()
+                .isEqualTo(expextedClientResponse);
     }
 }
 

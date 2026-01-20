@@ -56,11 +56,18 @@ public class ClientController {
                 .body("Client created successfully");
     }
 
-    @GetMapping(value = "/{email}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/{email}", produces = MediaType.APPLICATION_JSON_VALUE, version = "1.0+")
     public ClientResponse findClientByEmail(@PathVariable Email email) {
         log.info("Fetching client with email: {}", email);
         var client = clientService.findClientByEmail(email);
         return clientDtoMapper.mapToClientResponse(client);
+    }
+
+
+    @GetMapping(value = "/{email}", produces = MediaType.APPLICATION_JSON_VALUE, version = "2")
+    public String findClientByEmail2(@PathVariable Email email) {
+        log.info("Fetching client with email 2: {}", email);
+        return email.email();
     }
 
     private HttpHeaders buildPaginatedResponse(PaginatedResponse<ClientResponse> paginatedProduct) {

@@ -7,12 +7,12 @@ Feature: Client management operations
     When The user submits the request to create the client
     Then The client should be successfully created with the message: "Client created successfully"
 
-#  Scenario: Get Client by Email
-#    Given The user is on the client details page and requests the client details for email "jane.smith@example.com"
-#    When The user submits the request to get the client details
-#    Then The client details should be returned with the following information:
-#      | Email                 | First Name | Last Name | Phone Number |
-#      | jane.smith@example.com| Jane       | Smith     | +1234567890  |
+  Scenario: Get Client by Email
+    Given The user is on the client details page and requests the client details for email "john.doe@gmail.com"
+    When The user submits the request to get the client details
+    Then The client details should be returned with the following information:
+      | First Name | Last Name | Email              | Phone Number | Status | Created Date        | Updated Date        |
+      | John       | Doe       | john.doe@gmail.com | +1234567890  | ACTIVE | 2025-10-18 12:30:43 | 2025-10-18 12:30:43 |
 #
 #  Scenario: Get All Clients with Pagination
 #    Given The user is on the client list page and requests the list of clients with page "1" and size "2"
